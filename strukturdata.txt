@@ -1,0 +1,105 @@
+========================================
+DATABASE STRUCTURE - APLIKASI KASIR
+========================================
+
+Database: SQLite
+Tujuan  : Sistem kasir sederhana, terstruktur, dan ternormalisasi
+
+
+========================================
+TABLE: products
+----------------------------------------
+Deskripsi:
+Menyimpan data master produk/barang.
+
+Kolom:
+- id                  INTEGER PRIMARY KEY AUTOINCREMENT
+- code                TEXT UNIQUE            -- SKU / Barcode
+- name                TEXT                   -- Nama produk
+- price               INTEGER                -- Harga jual
+- stock               INTEGER                -- Stok tersedia
+- created_at          TEXT                   -- Tanggal dibuat
+- updated_at          TEXT                   -- Tanggal diperbarui
+
+Relasi:
+- products.id -> transaction_items.product_id
+- products.id -> stock_movements.product_id
+
+
+========================================
+TABLE: transactions
+----------------------------------------
+Deskripsi:
+Header transaksi (struk / nota).
+
+Kolom:
+- id                  INTEGER PRIMARY KEY AUTOINCREMENT
+- invoice_number      TEXT UNIQUE            -- Nomor struk
+- date                TEXT                   -- Tanggal transaksi
+- total_amount        INTEGER                -- Total belanja
+- payment_amount      INTEGER                -- Uang bayar
+- change_amount       INTEGER                -- Kembalian
+- payment_method      TEXT                   -- cash / qris / dll
+
+Relasi:
+- transactions.id -> transaction_items.transaction_id
+
+
+========================================
+TABLE: transaction_items
+----------------------------------------
+Deskripsi:
+Detail item dalam satu transaksi.
+
+Kolom:
+- id                  INTEGER PRIMARY KEY AUTOINCREMENT
+- transaction_id      INTEGER                -- FK ke transactions
+- product_id          INTEGER                -- FK ke products
+- product_name_snapshot TEXT                 -- Nama produk saat transaksi
+- price_snapshot      INTEGER                -- Harga saat transaksi
+- qty                 INTEGER                -- Jumlah beli
+- subtotal            INTEGER                -- qty * price_snapshot
+
+Relasi:
+- transaction_items.transaction_id -> transactions.id
+- transaction_items.product_id -> products.id
+
+
+========================================
+TABLE: stock_movements
+----------------------------------------
+Deskripsi:
+Log pergerakan stok (masuk & keluar).
+
+Kolom:
+- id                  INTEGER PRIMARY KEY AUTOINCREMENT
+- product_id          INTEGER                -- FK ke products
+- type                TEXT                   -- IN / OUT
+- qty                 INTEGER                -- Jumlah perubahan stok
+- reference           TEXT                   -- Transaksi / koreksi
+- date                TEXT                   -- Tanggal perubahan
+
+Relasi:
+- stock_movements.product_id -> products.id
+
+
+========================================
+RELATIONSHIP SUMMARY
+========================================
+
+products (1) --------< (N) transaction_items >-------- (1) transactions
+
+products (1) --------< (N) stock_movements
+
+
+========================================
+NOTES
+========================================
+- Struktur database telah ternormalisasi (hingga 3NF)
+- Harga & nama produk disimpan sebagai snapshot di transaction_items
+- Aman terhadap perubahan harga di masa depan
+- Siap dikembangkan untuk laporan, diskon, dan audit stok
+
+========================================
+END OF DOCUMENT
+========================================
