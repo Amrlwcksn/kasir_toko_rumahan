@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../shared/theme.dart';
 import 'cashier/cashier_screen.dart';
 import 'inventory/inventory_screen.dart';
@@ -25,50 +26,85 @@ class _MainLayoutState extends State<MainLayout> {
     return Scaffold(
       body: Row(
         children: [
-          // Sidebar
+          // Sidebar (Enterprise Slate)
           NavigationRail(
-            backgroundColor: AppTheme.surfaceColor,
+            backgroundColor: AppTheme.sidebarColor,
+            unselectedIconTheme: const IconThemeData(
+              color: Colors.white60,
+              size: 22,
+            ),
+            selectedIconTheme: const IconThemeData(
+              color: Colors.white,
+              size: 24,
+            ),
+            unselectedLabelTextStyle: GoogleFonts.inter(
+              color: Colors.white60,
+              fontSize: 11,
+              fontWeight: FontWeight.w500,
+            ),
+            selectedLabelTextStyle: GoogleFonts.inter(
+              color: Colors.white,
+              fontSize: 11,
+              fontWeight: FontWeight.bold,
+            ),
+            indicatorColor: AppTheme.primaryColor.withOpacity(0.15),
             selectedIndex: _selectedIndex,
             onDestinationSelected: (index) =>
                 setState(() => _selectedIndex = index),
             labelType: NavigationRailLabelType.all,
             leading: Column(
               children: [
-                const SizedBox(height: 20),
-                Icon(
-                  Icons.point_of_sale,
-                  size: 40,
-                  color: AppTheme.primaryColor,
+                const SizedBox(height: 32),
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: AppTheme.primaryColor,
+                    borderRadius: BorderRadius.circular(AppTheme.borderRadius),
+                  ),
+                  child: const Icon(
+                    Icons.point_of_sale_rounded,
+                    size: 24,
+                    color: Colors.white,
+                  ),
                 ),
-                const SizedBox(height: 10),
-                const Text(
-                  'KASIR SIAP',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                const SizedBox(height: 12),
+                Text(
+                  'KASIR PRO',
+                  style: GoogleFonts.outfit(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 11,
+                    letterSpacing: 0.5,
+                  ),
                 ),
                 const SizedBox(height: 40),
               ],
             ),
             destinations: const [
               NavigationRailDestination(
-                icon: Icon(Icons.shopping_cart_outlined),
-                selectedIcon: Icon(Icons.shopping_cart),
-                label: Text('Kasir'),
+                icon: Icon(Icons.grid_view_outlined),
+                selectedIcon: Icon(Icons.grid_view_rounded),
+                label: Text('KASIR'),
               ),
               NavigationRailDestination(
                 icon: Icon(Icons.inventory_2_outlined),
-                selectedIcon: Icon(Icons.inventory_2),
-                label: Text('Inventori'),
+                selectedIcon: Icon(Icons.inventory_2_rounded),
+                label: Text('STOK'),
               ),
               NavigationRailDestination(
-                icon: Icon(Icons.history_outlined),
-                selectedIcon: Icon(Icons.history),
-                label: Text('Riwayat'),
+                icon: Icon(Icons.analytics_outlined),
+                selectedIcon: Icon(Icons.analytics_rounded),
+                label: Text('LAPORAN'),
               ),
             ],
           ),
-          const VerticalDivider(thickness: 1, width: 1),
-          // Content
-          Expanded(child: _screens[_selectedIndex]),
+          // Content Area
+          Expanded(
+            child: Container(
+              color: AppTheme.backgroundColor,
+              child: _screens[_selectedIndex],
+            ),
+          ),
         ],
       ),
     );

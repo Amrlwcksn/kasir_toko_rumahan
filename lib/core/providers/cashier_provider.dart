@@ -59,7 +59,7 @@ class CashierProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void updateQuantity(int productId, int delta, {String? manualCode}) {
+  void updateQuantity(int? productId, int delta, {String? manualCode}) {
     final index = _cart.indexWhere((item) {
       if (manualCode != null) {
         return item.product.code == manualCode && item.product.id == null;

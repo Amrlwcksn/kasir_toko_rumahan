@@ -73,403 +73,396 @@ class _CashierScreenState extends State<CashierScreen> {
       },
       child: Focus(
         autofocus: true,
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              // Header & Search
-              Row(
-                children: [
-                  Expanded(
-                    flex: 3,
-                    child: TextField(
-                      controller: _searchController,
-                      focusNode: _searchFocusNode,
-                      onChanged: _searchProducts,
-                      decoration: InputDecoration(
-                        hintText: 'Cari Produk (F1) / Scan Barcode...',
-                        prefixIcon: const Icon(Icons.search),
-                        suffixIcon: _searchController.text.isNotEmpty
-                            ? IconButton(
-                                icon: const Icon(Icons.clear),
-                                onPressed: () {
-                                  _searchController.clear();
-                                  _searchProducts('');
-                                },
-                              )
-                            : null,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                  // Revenue Display
-                  Flexible(
-                    flex: 1,
-                    child: Container(
-                      height: 70,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF8FAFC),
-                        border: Border.all(color: AppTheme.primaryColor),
-                        borderRadius: BorderRadius.circular(0),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Row(
-                            children: [
-                              Icon(
-                                Icons.trending_up,
-                                size: 12,
-                                color: AppTheme.textMuted,
-                              ),
-                              const SizedBox(width: 4),
-                              const Text(
-                                'OMZET (TOTAL JUAL)',
-                                style: TextStyle(
-                                  fontSize: 9,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppTheme.textMuted,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 2),
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Consumer<CashierProvider>(
-                              builder: (context, provider, child) {
-                                return Text(
-                                  currencyFormatter.format(
-                                    provider.todayRevenue,
-                                  ),
-                                  style: const TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
-                                    color: AppTheme.primaryColor,
-                                    fontFamily: 'Courier',
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  // Cash Balance Display
-                  Flexible(
-                    flex: 1,
-                    child: Container(
-                      height: 70,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF0FFF4),
-                        border: Border.all(color: Colors.green.shade700),
-                        borderRadius: BorderRadius.circular(0),
-                      ),
-                      child: InkWell(
-                        onTap: () => _showCashManagementDialog(context),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 8,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Row(
-                                children: [
-                                  Icon(
-                                    Icons.account_balance_wallet,
-                                    size: 12,
-                                    color: Colors.green.shade700,
-                                  ),
-                                  const SizedBox(width: 4),
-                                  const Text(
-                                    'UANG DI LACI',
-                                    style: TextStyle(
-                                      fontSize: 9,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.green,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 2),
-                              FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: Consumer<CashProvider>(
-                                  builder: (context, provider, child) {
-                                    return Text(
-                                      currencyFormatter.format(
-                                        provider.balance,
-                                      ),
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.green.shade900,
-                                        fontFamily: 'Courier',
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  // Manual Item Button
-                  SizedBox(
-                    height: 70,
-                    child: ElevatedButton.icon(
-                      onPressed: _showManualItemDialog,
-                      icon: const Icon(Icons.add_shopping_cart, size: 20),
-                      label: const Text('MANUAL (F2)'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        foregroundColor: AppTheme.primaryColor,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        shape: const RoundedRectangleBorder(
-                          side: BorderSide(color: AppTheme.primaryColor),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  // Total Amount Display
-                  Flexible(
-                    flex: 2,
-                    child: Container(
-                      height: 70,
-                      constraints: const BoxConstraints(minWidth: 150),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF102027),
-                        borderRadius: BorderRadius.circular(0),
-                        border: Border.all(
-                          color: const Color(0xFF90A4AE),
-                          width: 2,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.3),
-                            blurRadius: 4,
-                            offset: const Offset(2, 2),
-                          ),
-                        ],
-                      ),
-                      child: Consumer<CashierProvider>(
-                        builder: (context, provider, child) {
-                          return Text(
-                            currencyFormatter.format(provider.totalAmount),
-                            style: GoogleFonts.shareTechMono(
-                              fontSize: 36,
-                              fontWeight: FontWeight.bold,
-                              color: const Color(
-                                0xFF00E676,
-                              ), // Bright Neo Green
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Expanded(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Left Side: Metrics, Search, and Products
+            Expanded(
+              flex: 8,
+              child: Container(
+                color: AppTheme.backgroundColor,
+                child: Column(
                   children: [
-                    // Left Section: Product Grid
-                    Expanded(
-                      flex: 3,
-                      child: _searchController.text.isEmpty
-                          ? _buildQuickActions()
-                          : _isLoading
-                          ? const Center(child: CircularProgressIndicator())
-                          : _searchResults.isEmpty
-                          ? const Center(child: Text('Produk tidak ditemukan'))
-                          : GridView.builder(
-                              gridDelegate:
-                                  const SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 3,
-                                    childAspectRatio: 1.4,
-                                    crossAxisSpacing: 12,
-                                    mainAxisSpacing: 12,
-                                  ),
-                              itemCount: _searchResults.length,
-                              itemBuilder: (context, index) {
-                                final product = _searchResults[index];
-                                return ProductTile(
-                                  product: product,
-                                  onTap: () {
-                                    context.read<CashierProvider>().addToCart(
-                                      product,
-                                    );
-                                    _searchController.clear();
-                                    _searchProducts('');
-                                    _searchFocusNode.requestFocus();
-                                  },
-                                );
-                              },
-                            ),
-                    ),
-                    const SizedBox(width: 16),
-                    // Right Section: Cart Table
-                    Expanded(
-                      flex: 4,
-                      child: Card(
-                        child: Column(
-                          children: [
-                            _buildCartHeader(),
-                            Expanded(
-                              child: Consumer<CashierProvider>(
-                                builder: (context, provider, child) {
-                                  return ListView.separated(
-                                    itemCount: provider.cart.length,
-                                    separatorBuilder: (context, index) =>
-                                        const Divider(height: 1),
-                                    itemBuilder: (context, index) {
-                                      final item = provider.cart[index];
-                                      return CartRow(item: item);
-                                    },
-                                  );
-                                },
-                              ),
-                            ),
-                            _buildCartFooter(context),
-                          ],
-                        ),
-                      ),
-                    ),
+                    _buildMetricsHeader(),
+                    _buildSearchBar(),
+                    Expanded(child: _buildProductGrid()),
                   ],
                 ),
               ),
-            ],
-          ),
+            ),
+            // Right Side: Cart Sidebar
+            const VerticalDivider(width: 1),
+            Expanded(
+              flex: 4,
+              child: Container(
+                color: Colors.white,
+                child: Column(
+                  children: [
+                    _buildCartHeader(),
+                    Expanded(child: _buildCartList()),
+                    _buildCartFooter(context),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildQuickActions() {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        const Icon(
-          Icons.shopping_basket_outlined,
-          size: 80,
-          color: Color(0xFFE2E8F0),
-        ),
-        const SizedBox(height: 16),
-        Text(
-          'MENUNGGU SCAN...',
-          style: GoogleFonts.outfit(
-            fontSize: 24,
-            color: AppTheme.textMuted,
-            fontWeight: FontWeight.bold,
+  Widget _buildMetricsHeader() {
+    return Consumer2<CashProvider, CashierProvider>(
+      builder: (context, cashProvider, cashierProvider, child) {
+        final now = DateTime.now();
+        final dailyMutations = cashProvider.mutations.where((m) {
+          return m.date.year == now.year &&
+              m.date.month == now.month &&
+              m.date.day == now.day;
+        }).toList();
+
+        final modal = dailyMutations
+            .where((m) => m.category == 'MODAL')
+            .fold(0, (sum, m) => sum + m.amount);
+        final expense = dailyMutations
+            .where((m) => m.type == 'OUT')
+            .fold(0, (sum, m) => sum + m.amount);
+        final manualIn = dailyMutations
+            .where((m) => m.type == 'IN' && m.category == 'MANUAL')
+            .fold(0, (sum, m) => sum + m.amount);
+        final omzet = cashierProvider.todayRevenue;
+        final cashInHand = modal + omzet + manualIn - expense;
+
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+          child: Row(
+            children: [
+              _buildMetricCard(
+                'OMZET HARI INI',
+                omzet,
+                Icons.trending_up_rounded,
+                AppTheme.primaryColor,
+              ),
+              const SizedBox(width: 16),
+              _buildMetricCard(
+                'SALDO LACI',
+                cashInHand,
+                Icons.account_balance_wallet_rounded,
+                AppTheme.secondaryColor,
+              ),
+              const Spacer(),
+              _buildActionIconButton(
+                Icons.settings_suggest_rounded,
+                'Manajemen',
+                () => _showCashManagementDialog(context),
+              ),
+              const SizedBox(width: 8),
+              _buildActionIconButton(
+                Icons.history_rounded,
+                'Riwayat',
+                () => _showCashHistoryDialog(context),
+              ),
+            ],
           ),
-        ),
-      ],
+        );
+      },
+    );
+  }
+
+  Widget _buildMetricCard(
+    String label,
+    int amount,
+    IconData icon,
+    Color color,
+  ) {
+    return Container(
+      width: 220,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(AppTheme.borderRadius),
+        border: Border.all(color: AppTheme.borderColor),
+        boxShadow: AppTheme.softShadow,
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: color.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(4),
+            ),
+            child: Icon(icon, color: color, size: 18),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  label,
+                  style: GoogleFonts.inter(
+                    color: AppTheme.textMuted,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                Text(
+                  currencyFormatter.format(amount),
+                  style: GoogleFonts.inter(
+                    color: AppTheme.textMain,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildActionIconButton(
+    IconData icon,
+    String label,
+    VoidCallback onTap,
+  ) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(AppTheme.borderRadius),
+        border: Border.all(color: AppTheme.borderColor),
+        boxShadow: AppTheme.softShadow,
+      ),
+      child: IconButton(
+        icon: Icon(icon, color: AppTheme.textMain, size: 20),
+        tooltip: label,
+        onPressed: onTap,
+      ),
+    );
+  }
+
+  Widget _buildSearchBar() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(AppTheme.borderRadius),
+                border: Border.all(color: AppTheme.borderColor),
+                boxShadow: AppTheme.softShadow,
+              ),
+              child: TextField(
+                controller: _searchController,
+                focusNode: _searchFocusNode,
+                onChanged: _searchProducts,
+                style: GoogleFonts.inter(fontWeight: FontWeight.w500),
+                decoration: InputDecoration(
+                  hintText: 'Cari Produk / Barcode...',
+                  hintStyle: GoogleFonts.inter(color: AppTheme.textMuted),
+                  prefixIcon: const Icon(
+                    Icons.search_rounded,
+                    size: 20,
+                    color: AppTheme.primaryColor,
+                  ),
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  filled: false,
+                  suffixIcon: _searchController.text.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(
+                            Icons.clear_rounded,
+                            color: AppTheme.textMain,
+                          ),
+                          onPressed: () {
+                            _searchController.clear();
+                            _searchProducts('');
+                          },
+                        )
+                      : null,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 16),
+          ElevatedButton.icon(
+            onPressed: _showManualItemDialog,
+            icon: const Icon(Icons.add_rounded, size: 20),
+            label: const Text('MANUAL (F2)'),
+            style: ElevatedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildProductGrid() {
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: _searchController.text.isEmpty
+          ? _buildQuickActions()
+          : _isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : _searchResults.isEmpty
+          ? const Center(child: Text('Produk tidak ditemukan'))
+          : GridView.builder(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 4,
+                childAspectRatio: 0.85,
+                crossAxisSpacing: 16,
+                mainAxisSpacing: 16,
+              ),
+              itemCount: _searchResults.length,
+              itemBuilder: (context, index) {
+                final product = _searchResults[index];
+                return ProductTile(
+                  product: product,
+                  onTap: () {
+                    context.read<CashierProvider>().addToCart(product);
+                    _searchController.clear();
+                    _searchProducts('');
+                    _searchFocusNode.requestFocus();
+                  },
+                );
+              },
+            ),
     );
   }
 
   Widget _buildCartHeader() {
     return Container(
-      color: AppTheme.primaryColor,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: const Row(
+      padding: const EdgeInsets.all(20),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(bottom: BorderSide(color: AppTheme.borderColor)),
+      ),
+      child: Row(
         children: [
-          Expanded(
-            flex: 4,
+          const Icon(
+            Icons.shopping_basket_rounded,
+            color: AppTheme.primaryColor,
+          ),
+          const SizedBox(width: 10),
+          Text(
+            'KERANJANG',
+            style: GoogleFonts.outfit(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: AppTheme.textMain,
+            ),
+          ),
+          const Spacer(),
+          TextButton(
+            onPressed: () => context.read<CashierProvider>().clearCart(),
             child: Text(
-              'NAMA BARANG',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
+              'BERSIHKAN',
+              style: GoogleFonts.inter(
+                fontSize: 12,
+                color: Colors.red,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),
-          Expanded(
-            flex: 1,
-            child: Text(
-              'QTY',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Expanded(
-            flex: 2,
-            child: Text(
-              'HARGA',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
-              textAlign: TextAlign.right,
-            ),
-          ),
-          Expanded(
-            flex: 2,
-            child: Text(
-              'TOTAL',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
-              textAlign: TextAlign.right,
-            ),
-          ),
-          SizedBox(width: 40),
         ],
       ),
     );
   }
 
+  Widget _buildCartList() {
+    return Consumer<CashierProvider>(
+      builder: (context, provider, child) {
+        if (provider.cart.isEmpty) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.shopping_cart_outlined,
+                  size: 48,
+                  color: Colors.grey[200],
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Keranjang Kosong',
+                  style: GoogleFonts.inter(color: AppTheme.textMuted),
+                ),
+              ],
+            ),
+          );
+        }
+        return ListView.builder(
+          itemCount: provider.cart.length,
+          itemBuilder: (context, index) {
+            final item = provider.cart[index];
+            return CartRow(item: item);
+          },
+        );
+      },
+    );
+  }
+
   Widget _buildCartFooter(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.grey[50],
-        border: Border(top: BorderSide(color: Colors.grey[300]!)),
+      padding: const EdgeInsets.all(24),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(top: BorderSide(color: AppTheme.borderColor)),
       ),
-      child: Column(
-        children: [
-          Consumer<CashierProvider>(
-            builder: (context, provider, child) {
-              return Row(
+      child: Consumer<CashierProvider>(
+        builder: (context, provider, child) {
+          return Column(
+            children: [
+              Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'TOTAL ITEM: ${provider.cart.length}',
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    'TOTAL PEMBAYARAN',
+                    style: GoogleFonts.inter(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.textMuted,
+                    ),
                   ),
-                  ElevatedButton(
-                    onPressed: provider.cart.isEmpty ? null : _handleCheckout,
-                    child: const Text('BAYAR (F12)'),
+                  Text(
+                    currencyFormatter.format(provider.totalAmount),
+                    style: GoogleFonts.outfit(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.primaryColor,
+                    ),
                   ),
                 ],
-              );
-            },
-          ),
-        ],
+              ),
+              const SizedBox(height: 20),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: provider.cart.isEmpty ? null : _handleCheckout,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.primaryColor,
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    elevation: 0,
+                  ),
+                  child: Text(
+                    'BAYAR SEKARANG (F12)',
+                    style: GoogleFonts.inter(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -481,16 +474,26 @@ class _CashierScreenState extends State<CashierScreen> {
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        title: const Text('PROSES PEMBAYARAN'),
+        title: Text(
+          'PEMBAYARAN',
+          style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Total yang harus dibayar:'),
+            Text(
+              'TOTAL TAGIHAN:',
+              style: GoogleFonts.inter(
+                fontSize: 10,
+                color: AppTheme.textMuted,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             Text(
               currencyFormatter.format(provider.totalAmount),
-              style: const TextStyle(
-                fontSize: 40,
+              style: GoogleFonts.outfit(
+                fontSize: 48,
                 fontWeight: FontWeight.bold,
                 color: AppTheme.primaryColor,
               ),
@@ -500,9 +503,13 @@ class _CashierScreenState extends State<CashierScreen> {
               controller: paymentController,
               autofocus: true,
               keyboardType: TextInputType.number,
-              style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+              style: GoogleFonts.inter(
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.primaryColor,
+              ),
               decoration: const InputDecoration(
-                labelText: 'UANG TUNAI',
+                labelText: 'TUNAI DITERIMA',
                 prefixText: 'Rp ',
               ),
               onSubmitted: (value) => _processPayment(context, provider, value),
@@ -529,7 +536,6 @@ class _CashierScreenState extends State<CashierScreen> {
     CashierProvider provider,
     String amountStr,
   ) async {
-    // Clean input from non-numeric characters (except digits)
     final cleanAmount = amountStr.replaceAll(RegExp(r'[^0-9]'), '');
     final pay = int.tryParse(cleanAmount) ?? 0;
     if (pay < provider.totalAmount) {
@@ -546,13 +552,12 @@ class _CashierScreenState extends State<CashierScreen> {
     final invoiceNumber = await provider.checkout(pay, 'cash');
     if (invoiceNumber != null) {
       if (context.mounted) {
-        // Record cash mutation for sale
         context.read<CashProvider>().addSale(
           totalBeforeCheckout,
           invoiceNumber,
         );
 
-        Navigator.pop(context); // Close checkout dialog
+        Navigator.pop(context);
         _showChangeDialog(context, pay - totalBeforeCheckout);
       }
     }
@@ -563,69 +568,58 @@ class _CashierScreenState extends State<CashierScreen> {
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        backgroundColor: AppTheme.accentColor,
+        backgroundColor: AppTheme.primaryColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppTheme.borderRadius),
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              'KEMBALIAN',
-              style: TextStyle(color: Colors.white, fontSize: 18),
+            const Icon(
+              Icons.check_circle_rounded,
+              color: Colors.white,
+              size: 64,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'TRANSAKSI BERHASIL',
+              style: GoogleFonts.inter(
+                color: Colors.white70,
+                fontSize: 10,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 8),
             Text(
+              'KEMBALIAN:',
+              style: GoogleFonts.inter(color: Colors.white, fontSize: 14),
+            ),
+            Text(
               currencyFormatter.format(change),
-              style: const TextStyle(
-                fontSize: 60,
+              style: GoogleFonts.inter(
+                fontSize: 48,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
               ),
             ),
-            const SizedBox(height: 24),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(context);
-                _searchFocusNode.requestFocus();
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: AppTheme.accentColor,
+            const SizedBox(height: 32),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  _searchFocusNode.requestFocus();
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: AppTheme.primaryColor,
+                  padding: const EdgeInsets.symmetric(vertical: 20),
+                ),
+                child: const Text('TRANSAKSI BARU (ESC)'),
               ),
-              child: const Text('TRANSAKSI BARU (ESC)'),
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildSummaryRow(
-    String label,
-    int amount,
-    Color color, {
-    bool isBold = false,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
-            ),
-          ),
-          Text(
-            currencyFormatter.format(amount),
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
-              color: color,
-              fontFamily: 'Courier',
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -634,7 +628,10 @@ class _CashierScreenState extends State<CashierScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('MANAJEMEN KAS'),
+        title: Text(
+          'MANAJEMEN KAS',
+          style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
+        ),
         content: Consumer2<CashProvider, CashierProvider>(
           builder: (context, cashProvider, cashierProvider, child) {
             final now = DateTime.now();
@@ -659,11 +656,11 @@ class _CashierScreenState extends State<CashierScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade100,
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: Colors.grey.shade300),
+                    color: AppTheme.backgroundColor,
+                    borderRadius: BorderRadius.circular(AppTheme.borderRadius),
+                    border: Border.all(color: AppTheme.borderColor),
                   ),
                   child: Column(
                     children: [
@@ -680,67 +677,63 @@ class _CashierScreenState extends State<CashierScreen> {
                         expense,
                         Colors.red,
                       ),
-                      const Divider(),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 8.0),
+                        child: Divider(color: AppTheme.borderColor),
+                      ),
                       _buildSummaryRow(
                         'UANG DI LACI',
                         modal + omzet + manualIn - expense,
-                        Colors.black,
+                        AppTheme.textMain,
                         isBold: true,
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 8),
-                ListTile(
-                  leading: const Icon(
-                    Icons.account_balance_wallet,
-                    color: Colors.blue,
-                  ),
-                  title: const Text('Input Modal Awal'),
-                  subtitle: const Text('Uang laci saat ini'),
-                  onTap: () {
+                const SizedBox(height: 16),
+                _buildManagementItem(
+                  Icons.account_balance_wallet_rounded,
+                  'Input Modal Awal',
+                  'Uang laci saat ini',
+                  Colors.blue,
+                  () {
                     Navigator.pop(context);
                     _showMutationDialog(context, 'MODAL', 'IN');
                   },
                 ),
-                ListTile(
-                  leading: const Icon(
-                    Icons.add_circle_outline,
-                    color: Colors.green,
-                  ),
-                  title: const Text('Pemasukan Manual'),
-                  subtitle: const Text('Uang masuk selain jualan'),
-                  onTap: () {
+                _buildManagementItem(
+                  Icons.add_circle_outline_rounded,
+                  'Pemasukan Manual',
+                  'Uang masuk selain jualan',
+                  Colors.green,
+                  () {
                     Navigator.pop(context);
                     _showMutationDialog(context, 'MANUAL', 'IN');
                   },
                 ),
-                ListTile(
-                  leading: const Icon(
-                    Icons.remove_circle_outline,
-                    color: Colors.red,
-                  ),
-                  title: const Text('Pengeluaran Manual'),
-                  subtitle: const Text('Beli es, bensin, dll'),
-                  onTap: () {
+                _buildManagementItem(
+                  Icons.remove_circle_outline_rounded,
+                  'Pengeluaran Manual',
+                  'Beli es, bensin, dll',
+                  Colors.red,
+                  () {
                     Navigator.pop(context);
                     _showMutationDialog(context, 'EXPENSE', 'OUT');
                   },
                 ),
-                const Divider(),
+                const Divider(height: 32),
                 ListTile(
-                  leading: const Icon(Icons.history, color: Colors.orange),
-                  title: const Text('Lihat Riwayat Kas'),
-                  subtitle: const Text('Daftar uang masuk/keluar'),
-                  onTap: () {
-                    Navigator.pop(context);
-                    _showCashHistoryDialog(context);
-                  },
-                ),
-                ListTile(
-                  leading: const Icon(Icons.delete_forever, color: Colors.red),
-                  title: const Text('Hapus Semua Riwayat'),
-                  subtitle: const Text('Reset jualan & kas (Hati-hati)'),
+                  leading: const Icon(
+                    Icons.delete_forever_rounded,
+                    color: Colors.red,
+                  ),
+                  title: Text(
+                    'Reset Semua Data',
+                    style: GoogleFonts.inter(
+                      fontWeight: FontWeight.w600,
+                      color: Colors.red,
+                    ),
+                  ),
                   onTap: () {
                     Navigator.pop(context);
                     _confirmResetHistory(context);
@@ -754,13 +747,70 @@ class _CashierScreenState extends State<CashierScreen> {
     );
   }
 
+  Widget _buildManagementItem(
+    IconData icon,
+    String title,
+    String subtitle,
+    Color color,
+    VoidCallback onTap,
+  ) {
+    return ListTile(
+      leading: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Icon(icon, color: color, size: 20),
+      ),
+      title: Text(
+        title,
+        style: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 14),
+      ),
+      subtitle: Text(subtitle, style: GoogleFonts.inter(fontSize: 12)),
+      onTap: onTap,
+    );
+  }
+
+  Widget _buildSummaryRow(
+    String label,
+    int amount,
+    Color color, {
+    bool isBold = false,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            label,
+            style: GoogleFonts.inter(
+              fontSize: 13,
+              fontWeight: isBold ? FontWeight.bold : FontWeight.w500,
+              color: AppTheme.textMuted,
+            ),
+          ),
+          Text(
+            currencyFormatter.format(amount),
+            style: GoogleFonts.shareTechMono(
+              fontSize: 14,
+              fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
+              color: isBold ? color : AppTheme.textMain,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _confirmResetHistory(BuildContext context) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('KONFIRMASI RESET'),
         content: const Text(
-          'Apakah Anda yakin ingin menghapus SEMUA riwayat transaksi dan mutasi kas? Data yang dihapus tidak bisa dikembalikan.',
+          'Hapus semua riwayat transaksi dan mutasi kas? Tindakan ini tidak dapat dibatalkan.',
         ),
         actions: [
           TextButton(
@@ -776,7 +826,7 @@ class _CashierScreenState extends State<CashierScreen> {
                   Navigator.pop(context);
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text('Semua data berhasil direset!'),
+                      content: Text('Data berhasil direset'),
                       backgroundColor: Colors.green,
                     ),
                   );
@@ -784,10 +834,7 @@ class _CashierScreenState extends State<CashierScreen> {
               }
             },
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-            child: const Text(
-              'YA, HAPUS SEMUA',
-              style: TextStyle(color: Colors.white),
-            ),
+            child: const Text('HAPUS DATA'),
           ),
         ],
       ),
@@ -798,7 +845,10 @@ class _CashierScreenState extends State<CashierScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('RIWAYAT KAS'),
+        title: Text(
+          'RIWAYAT KAS HARI INI',
+          style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
+        ),
         content: SizedBox(
           width: 500,
           height: 600,
@@ -811,31 +861,32 @@ class _CashierScreenState extends State<CashierScreen> {
                     m.date.day == now.day;
               }).toList();
               if (mutations.isEmpty) {
-                return const Center(
-                  child: Text('Belum ada data kas hari ini.'),
-                );
+                return const Center(child: Text('Belum ada riwayat kas'));
               }
               return ListView.separated(
                 itemCount: mutations.length,
-                separatorBuilder: (context, index) => const Divider(),
+                separatorBuilder: (context, index) =>
+                    const Divider(color: AppTheme.borderColor),
                 itemBuilder: (context, index) {
                   final m = mutations[index];
                   final isOut = m.type == 'OUT';
                   return ListTile(
                     leading: Icon(
-                      isOut ? Icons.arrow_downward : Icons.arrow_upward,
+                      isOut
+                          ? Icons.arrow_outward_rounded
+                          : Icons.south_west_rounded,
                       color: isOut ? Colors.red : Colors.green,
                     ),
-                    title: Text(m.note),
-                    subtitle: Text(
-                      DateFormat('HH:mm - dd/MM/y').format(m.date),
+                    title: Text(
+                      m.note,
+                      style: GoogleFonts.inter(fontWeight: FontWeight.w600),
                     ),
+                    subtitle: Text(DateFormat('HH:mm').format(m.date)),
                     trailing: Text(
                       '${isOut ? '-' : '+'} ${currencyFormatter.format(m.amount)}',
-                      style: TextStyle(
+                      style: GoogleFonts.shareTechMono(
                         fontWeight: FontWeight.bold,
                         color: isOut ? Colors.red : Colors.green,
-                        fontFamily: 'Courier',
                       ),
                     ),
                   );
@@ -863,10 +914,11 @@ class _CashierScreenState extends State<CashierScreen> {
       builder: (context) => AlertDialog(
         title: Text(
           category == 'MODAL'
-              ? 'INPUT MODAL AWAL'
+              ? 'INPUT MODAL'
               : type == 'IN'
-              ? 'PEMASUKAN MANUAL'
-              : 'PENGELUARAN MANUAL',
+              ? 'PEMASUKAN'
+              : 'PENGELUARAN',
+          style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -876,17 +928,14 @@ class _CashierScreenState extends State<CashierScreen> {
               autofocus: true,
               keyboardType: TextInputType.number,
               decoration: const InputDecoration(
-                labelText: 'Jumlah Uang',
+                labelText: 'Jumlah',
                 prefixText: 'Rp ',
               ),
             ),
             const SizedBox(height: 16),
             TextField(
               controller: noteController,
-              decoration: const InputDecoration(
-                labelText: 'Catatan/Keterangan',
-                hintText: 'Misal: Beli Es Batu',
-              ),
+              decoration: const InputDecoration(labelText: 'Keterangan'),
             ),
           ],
         ),
@@ -897,48 +946,23 @@ class _CashierScreenState extends State<CashierScreen> {
           ),
           ElevatedButton(
             onPressed: () async {
-              try {
-                // Clean input from non-numeric characters (except digits)
-                final cleanAmount = amountController.text.replaceAll(
-                  RegExp(r'[^0-9]'),
-                  '',
-                );
-                final amount = int.tryParse(cleanAmount) ?? 0;
-                final note = noteController.text.trim();
+              final cleanAmount = amountController.text.replaceAll(
+                RegExp(r'[^0-9]'),
+                '',
+              );
+              final amount = int.tryParse(cleanAmount) ?? 0;
+              if (amount <= 0) return;
 
-                if (amount <= 0) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Jumlah uang harus diisi!')),
-                  );
-                  return;
-                }
+              await context.read<CashProvider>().addMutation(
+                amount: amount,
+                type: type,
+                category: category,
+                note: noteController.text.isEmpty
+                    ? category
+                    : noteController.text,
+              );
 
-                await context.read<CashProvider>().addMutation(
-                  amount: amount,
-                  type: type,
-                  category: category,
-                  note: note.isEmpty ? category : note,
-                );
-
-                if (context.mounted) {
-                  Navigator.pop(context);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Berhasil disimpan!'),
-                      backgroundColor: Colors.green,
-                    ),
-                  );
-                }
-              } catch (e) {
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Error: $e'),
-                      backgroundColor: Colors.red,
-                    ),
-                  );
-                }
-              }
+              if (context.mounted) Navigator.pop(context);
             },
             child: const Text('SIMPAN'),
           ),
@@ -954,17 +978,17 @@ class _CashierScreenState extends State<CashierScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('TAMBAH BARANG MANUAL'),
+        title: Text(
+          'BARANG MANUAL',
+          style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: nameController,
               autofocus: true,
-              decoration: const InputDecoration(
-                labelText: 'Nama Barang',
-                hintText: 'Contoh: Kopi Seduh',
-              ),
+              decoration: const InputDecoration(labelText: 'Nama Barang'),
             ),
             const SizedBox(height: 16),
             TextField(
@@ -984,30 +1008,56 @@ class _CashierScreenState extends State<CashierScreen> {
           ),
           ElevatedButton(
             onPressed: () {
-              final name = nameController.text.trim();
-              final cleanPrice = priceController.text.replaceAll(
-                RegExp(r'[^0-9]'),
-                '',
-              );
-              final price = int.tryParse(cleanPrice) ?? 0;
-              if (name.isNotEmpty && price > 0) {
+              final price =
+                  int.tryParse(
+                    priceController.text.replaceAll(RegExp(r'[^0-9]'), ''),
+                  ) ??
+                  0;
+              if (nameController.text.isNotEmpty && price > 0) {
                 final now = DateTime.now();
-                final manualProduct = Product(
-                  code: 'MANUAL-${now.millisecondsSinceEpoch}',
-                  name: name,
-                  price: price,
-                  stock: 0,
-                  createdAt: now,
-                  updatedAt: now,
+                context.read<CashierProvider>().addToCart(
+                  Product(
+                    code: 'MANUAL-${now.millisecondsSinceEpoch}',
+                    name: nameController.text.trim(),
+                    price: price,
+                    stock: 0,
+                    createdAt: now,
+                    updatedAt: now,
+                  ),
                 );
-                context.read<CashierProvider>().addToCart(manualProduct);
                 Navigator.pop(context);
               }
             },
-            child: const Text('TAMBAH KE KERANJANG'),
+            child: const Text('TAMBAH'),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildQuickActions() {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(
+          Icons.qr_code_scanner_rounded,
+          size: 80,
+          color: AppTheme.primaryColor.withOpacity(0.1),
+        ),
+        const SizedBox(height: 16),
+        Text(
+          'SIAP MELAYANI',
+          style: GoogleFonts.outfit(
+            fontSize: 24,
+            color: AppTheme.textMuted,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        Text(
+          'Scan barcode atau cari produk untuk memulai',
+          style: GoogleFonts.inter(color: AppTheme.textMuted.withOpacity(0.7)),
+        ),
+      ],
     );
   }
 }
@@ -1026,49 +1076,64 @@ class ProductTile extends StatelessWidget {
       decimalDigits: 0,
     );
 
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: Colors.grey[300]!),
-          borderRadius: BorderRadius.circular(4),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              product.name,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            Text(
-              product.code,
-              style: const TextStyle(fontSize: 12, color: AppTheme.textMuted),
-            ),
-            const Spacer(),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  currencyFormatter.format(product.price),
-                  style: const TextStyle(
-                    color: AppTheme.primaryColor,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18,
-                  ),
-                ),
-                const Icon(
-                  Icons.add_circle,
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(AppTheme.borderRadius),
+        border: Border.all(color: AppTheme.borderColor),
+        boxShadow: AppTheme.softShadow,
+      ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppTheme.borderRadius),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                product.code,
+                style: GoogleFonts.inter(
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold,
                   color: AppTheme.primaryColor,
-                  size: 24,
                 ),
-              ],
-            ),
-          ],
+              ),
+              const SizedBox(height: 4),
+              Expanded(
+                child: Text(
+                  product.name,
+                  style: GoogleFonts.inter(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
+                    color: AppTheme.textMain,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    currencyFormatter.format(product.price),
+                    style: GoogleFonts.inter(
+                      color: AppTheme.primaryColor,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15,
+                    ),
+                  ),
+                  if (product.stock < 10)
+                    const Icon(
+                      Icons.warning_amber_rounded,
+                      color: Colors.orange,
+                      size: 16,
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -1090,103 +1155,126 @@ class CartRow extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      color: Colors.white,
-      child: Row(
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: AppTheme.borderColor)),
+      ),
+      child: Column(
         children: [
-          Expanded(
-            flex: 4,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.product.name,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 14,
-                  ),
-                ),
-                Text(
-                  item.product.code,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: AppTheme.textMuted,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Expanded(
-            flex: 2,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                IconButton(
-                  icon: const Icon(
-                    Icons.remove_circle_outline,
-                    size: 20,
-                    color: Colors.grey,
-                  ),
-                  onPressed: () =>
-                      context.read<CashierProvider>().updateQuantity(
-                        item.product.id ?? -1,
-                        -1,
-                        manualCode: item.product.id == null
-                            ? item.product.code
-                            : null,
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.product.name,
+                      style: GoogleFonts.inter(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13,
+                        color: AppTheme.textMain,
                       ),
-                ),
-                Text(
-                  '${item.quantity}',
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-                IconButton(
-                  icon: const Icon(
-                    Icons.add_circle_outline,
-                    size: 20,
-                    color: Colors.green,
-                  ),
-                  onPressed: () =>
-                      context.read<CashierProvider>().updateQuantity(
-                        item.product.id ?? -1,
-                        1,
-                        manualCode: item.product.id == null
-                            ? item.product.code
-                            : null,
+                    ),
+                    Text(
+                      '${currencyFormatter.format(item.product.price)} / unit',
+                      style: GoogleFonts.inter(
+                        fontSize: 11,
+                        color: AppTheme.textMuted,
                       ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ),
-          Expanded(
-            flex: 2,
-            child: Text(
-              currencyFormatter.format(item.product.price),
-              textAlign: TextAlign.right,
-            ),
-          ),
-          Expanded(
-            flex: 2,
-            child: Text(
-              currencyFormatter.format(item.subtotal),
-              textAlign: TextAlign.right,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-          ),
-          SizedBox(
-            width: 40,
-            child: IconButton(
-              icon: const Icon(
-                Icons.delete_outline,
-                size: 20,
-                color: Colors.red,
               ),
-              onPressed: () => context.read<CashierProvider>().removeFromCart(
-                item.product.id,
-                manualCode: item.product.id == null ? item.product.code : null,
+              IconButton(
+                icon: const Icon(
+                  Icons.close_rounded,
+                  color: Colors.red,
+                  size: 18,
+                ),
+                onPressed: () => context.read<CashierProvider>().removeFromCart(
+                  item.product.id,
+                  manualCode: item.product.id == null
+                      ? item.product.code
+                      : null,
+                ),
               ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              Text(
+                currencyFormatter.format(item.product.price * item.quantity),
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.primaryColor,
+                ),
+              ),
+              const Spacer(),
+              _buildQtyControl(context),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQtyControl(BuildContext context) {
+    final provider = context.read<CashierProvider>();
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(4),
+        border: Border.all(color: AppTheme.borderColor),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _QtyButton(
+            icon: Icons.remove,
+            onTap: () => provider.updateQuantity(
+              item.product.id,
+              -1,
+              manualCode: item.product.id == null ? item.product.code : null,
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Text(
+              '${item.quantity}',
+              style: GoogleFonts.inter(
+                fontWeight: FontWeight.bold,
+                fontSize: 13,
+              ),
+            ),
+          ),
+          _QtyButton(
+            icon: Icons.add,
+            onTap: () => provider.updateQuantity(
+              item.product.id,
+              1,
+              manualCode: item.product.id == null ? item.product.code : null,
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _QtyButton extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback onTap;
+
+  const _QtyButton({required this.icon, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(6),
+        child: Icon(icon, size: 14, color: AppTheme.primaryColor),
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../core/models/product.dart';
 import '../../core/repositories/kasir_repository.dart';
 import '../../shared/theme.dart';
@@ -53,18 +54,28 @@ class _InventoryScreenState extends State<InventoryScreen> {
               ),
               ElevatedButton.icon(
                 onPressed: () => _showProductDialog(context),
-                icon: const Icon(Icons.add_box_outlined, size: 20),
+                icon: const Icon(Icons.add_rounded, size: 20),
                 label: const Text('TAMBAH PRODUK'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFCFD8DC),
+                  backgroundColor: AppTheme.backgroundColor,
                   foregroundColor: AppTheme.textMain,
-                ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 16,
+                  ),
+                ).copyWith(elevation: WidgetStateProperty.all(0)),
               ),
             ],
           ),
           const SizedBox(height: 24),
           Expanded(
-            child: Card(
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(AppTheme.borderRadius),
+                border: Border.all(color: AppTheme.borderColor),
+                boxShadow: AppTheme.softShadow,
+              ),
               child: _isLoading
                   ? const Center(child: CircularProgressIndicator())
                   : _products.isEmpty
@@ -79,11 +90,12 @@ class _InventoryScreenState extends State<InventoryScreen> {
                         width: double.infinity,
                         child: DataTable(
                           headingRowColor: WidgetStateProperty.all(
-                            AppTheme.primaryColor,
+                            AppTheme.sidebarColor,
                           ),
-                          headingTextStyle: const TextStyle(
+                          headingTextStyle: GoogleFonts.inter(
                             color: Colors.white,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 13,
                           ),
                           columns: const [
                             DataColumn(label: Text('KODE')),
@@ -99,9 +111,9 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                     DataCell(
                                       Text(
                                         product.code,
-                                        style: const TextStyle(
-                                          fontFamily: 'Courier',
+                                        style: GoogleFonts.inter(
                                           fontWeight: FontWeight.bold,
+                                          color: AppTheme.primaryColor,
                                         ),
                                       ),
                                     ),
@@ -114,28 +126,28 @@ class _InventoryScreenState extends State<InventoryScreen> {
                                     DataCell(
                                       Container(
                                         padding: const EdgeInsets.symmetric(
-                                          horizontal: 12,
-                                          vertical: 6,
+                                          horizontal: 8,
+                                          vertical: 4,
                                         ),
                                         decoration: BoxDecoration(
                                           color: product.stock < 10
                                               ? Colors.red[50]
-                                              : Colors.green[50],
-                                          borderRadius: BorderRadius.circular(
-                                            4,
-                                          ),
+                                              : AppTheme.backgroundColor,
                                           border: Border.all(
                                             color: product.stock < 10
                                                 ? Colors.red[200]!
-                                                : Colors.green[200]!,
+                                                : AppTheme.borderColor,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            4,
                                           ),
                                         ),
                                         child: Text(
                                           '${product.stock}',
-                                          style: TextStyle(
+                                          style: GoogleFonts.inter(
                                             color: product.stock < 10
                                                 ? Colors.red[700]
-                                                : Colors.green[800],
+                                                : AppTheme.textMain,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),

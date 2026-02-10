@@ -89,21 +89,29 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         ? null
                         : () => PdfService.generateTodayReport(_transactions),
                     icon: const Icon(Icons.picture_as_pdf_outlined, size: 20),
-                    label: const Text('EKSPOR PDF HARI INI'),
+                    label: const Text('EKSPOR PDF'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: Colors.red[700],
-                    ),
+                      backgroundColor: AppTheme.backgroundColor,
+                      foregroundColor: Colors.red[900],
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                    ).copyWith(elevation: WidgetStateProperty.all(0)),
                   ),
                   const SizedBox(width: 12),
                   ElevatedButton.icon(
                     onPressed: _transactions.isEmpty ? null : _confirmDeleteAll,
                     icon: const Icon(Icons.delete_sweep_outlined, size: 20),
-                    label: const Text('HAPUS SEMUA'),
+                    label: const Text('HAPUS DATA'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red[50],
-                      foregroundColor: Colors.red[700],
-                    ),
+                      backgroundColor: AppTheme.backgroundColor,
+                      foregroundColor: AppTheme.textMain,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                    ).copyWith(elevation: WidgetStateProperty.all(0)),
                   ),
                 ],
               ),
@@ -111,7 +119,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
           ),
           const SizedBox(height: 24),
           Expanded(
-            child: Card(
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(AppTheme.borderRadius),
+                border: Border.all(color: AppTheme.borderColor),
+                boxShadow: AppTheme.softShadow,
+              ),
               child: _isLoading
                   ? const Center(child: CircularProgressIndicator())
                   : _transactions.isEmpty
@@ -123,15 +137,26 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       itemBuilder: (context, index) {
                         final tx = _transactions[index];
                         return Container(
-                          margin: const EdgeInsets.only(bottom: 8),
+                          margin: const EdgeInsets.only(bottom: 12),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFF90A4AE)),
+                            border: Border.all(color: AppTheme.borderColor),
+                            borderRadius: BorderRadius.circular(
+                              AppTheme.borderRadius,
+                            ),
                             color: Colors.white,
                           ),
                           child: ExpansionTile(
-                            collapsedBackgroundColor: const Color(0xFFECEFF1),
-                            shape: const RoundedRectangleBorder(),
-                            collapsedShape: const RoundedRectangleBorder(),
+                            collapsedBackgroundColor: AppTheme.backgroundColor,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                AppTheme.borderRadius,
+                              ),
+                            ),
+                            collapsedShape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                AppTheme.borderRadius,
+                              ),
+                            ),
                             title: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -140,7 +165,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                   children: [
                                     Text(
                                       tx.invoiceNumber,
-                                      style: GoogleFonts.outfit(
+                                      style: GoogleFonts.inter(
                                         fontWeight: FontWeight.bold,
                                         color: AppTheme.primaryColor,
                                         fontSize: 16,
@@ -148,8 +173,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                     ),
                                     Text(
                                       dateFormatter.format(tx.date),
-                                      style: const TextStyle(
-                                        fontSize: 12,
+                                      style: GoogleFonts.inter(
+                                        fontSize: 11,
                                         color: AppTheme.textMuted,
                                       ),
                                     ),
@@ -168,11 +193,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                   ),
                                   child: Text(
                                     currencyFormatter.format(tx.totalAmount),
-                                    style: const TextStyle(
+                                    style: GoogleFonts.inter(
                                       color: AppTheme.primaryColor,
                                       fontWeight: FontWeight.bold,
                                       fontSize: 18,
-                                      fontFamily: 'Courier',
                                     ),
                                   ),
                                 ),
@@ -218,10 +242,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                                     currencyFormatter.format(
                                                       item.subtotal,
                                                     ),
-                                                    style: const TextStyle(
-                                                      fontFamily: 'Courier',
+                                                    style: GoogleFonts.inter(
                                                       fontWeight:
                                                           FontWeight.bold,
+                                                      fontSize: 14,
                                                     ),
                                                   ),
                                                 ],
@@ -281,20 +305,20 @@ class _HistoryScreenState extends State<HistoryScreen> {
         children: [
           Text(
             label,
-            style: TextStyle(
-              color: isAccent ? AppTheme.accentColor : AppTheme.textMuted,
+            style: GoogleFonts.inter(
+              color: isAccent ? AppTheme.primaryColor : AppTheme.textMuted,
               fontWeight: isAccent ? FontWeight.bold : FontWeight.normal,
+              fontSize: 13,
             ),
           ),
           Text(
             value,
-            style: TextStyle(
+            style: GoogleFonts.inter(
               fontWeight: isBold || isAccent
                   ? FontWeight.bold
-                  : FontWeight.normal,
-              color: isAccent ? AppTheme.accentColor : AppTheme.textMain,
-              fontSize: isAccent ? 18 : 14,
-              fontFamily: 'Courier',
+                  : FontWeight.w500,
+              color: isAccent ? AppTheme.primaryColor : AppTheme.textMain,
+              fontSize: isAccent ? 16 : 13,
             ),
           ),
         ],
